@@ -1,0 +1,58 @@
+# Samurai Game Hub
+
+Android companion app and a small FastAPI coordinator for **authorized** Steam
+PC hosts. The Android app searches the official Steam store, opens store pages
+for purchases, lists online hosts, and asks the coordinator to reserve a host.
+
+This project is an early prototype. It does not host games, provide computers,
+perform purchases, or stream game video. The selected PC must be online and
+run an authorized streaming host/client setup such as Steam Link or
+Sunshine/Moonlight. The coordinator currently reserves a host but does not
+start or broker a streaming connection.
+
+## Android app
+
+Open this directory in Android Studio, or build a debug APK with Gradle 8.11.1
+and Android SDK platform 35:
+
+```bash
+gradle assembleDebug
+```
+
+The APK is written to `app/build/outputs/apk/debug/app-debug.apk`.
+GitHub Actions builds the APK on manual dispatch and on `v*` tags; tagged
+builds publish the APK as a GitHub Release asset.
+
+In the app, enter the reachable API base URL (for example
+`http://192.168.1.10:8000` on a trusted local network). Do not expose the
+prototype API directly to the public internet.
+
+## FastAPI coordinator
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+uvicorn main:app --host 0.0.0.0 --port 8000
+```
+
+API docs: `http://localhost:8000/docs`.
+
+Host registration requires explicit consent. Hosts send a heartbeat every 30
+seconds; sessions select a recent available host, optionally by geographic
+distance. The host owner must separately configure and authorize their game
+streaming software.
+
+The coordinator is not production-ready: it has no user authentication,
+payments, abuse controls, TLS termination, persistent hosted database, or
+streaming transport. Do not use it to coordinate public or third-party PCs.
+
+## Docker and Envoy
+
+```bash
+docker compose up -d --build
+envoy run deploy --host=user@server --branch=main
+```
+
+Use a trusted environment and configure TLS and access controls before
+deploying beyond a private test network.

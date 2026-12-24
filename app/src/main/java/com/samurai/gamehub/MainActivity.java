@@ -76,15 +76,16 @@ public class MainActivity extends Activity {
 
         section("Grátis para jogar");
         TextView freeNote = text(
-                "Seleção curada; preços e disponibilidade podem variar por região. "
-                        + "Fortnite é grátis na Epic Games, não na Steam.",
+                "Fortnite é grátis e abre no Xbox Cloud Gaming. Requer internet estável, "
+                        + "conta Microsoft e disponibilidade na região. Entre ou vincule "
+                        + "sua conta Epic para acessar seus itens.",
                 13, MUTED, false);
         content.addView(freeNote);
         addLibraryGame(
                 "Fortnite",
-                "Grátis · Epic Games",
-                "Jogar Fortnite",
-                this::launchFortnite);
+                "Grátis · Xbox Cloud Gaming",
+                "Jogar na nuvem (Xbox)",
+                () -> openUrl("https://www.xbox.com/play/games/fortnite/BT5P2X999VH2"));
         addLibraryGame(
                 "Counter-Strike 2",
                 "Grátis para jogar · Steam",
@@ -232,25 +233,10 @@ public class MainActivity extends Activity {
 
     private void openStore(String appId) {
         selectedAppId = appId;
-        openExternalStore("https://store.steampowered.com/app/" + appId + "/");
+        openUrl("https://store.steampowered.com/app/" + appId + "/");
     }
 
-    private void launchFortnite() {
-        Intent launchIntent = getPackageManager().getLaunchIntentForPackage("com.epicgames.fortnite");
-        if (launchIntent != null) {
-            try {
-                startActivity(launchIntent);
-                return;
-            } catch (android.content.ActivityNotFoundException | SecurityException e) {
-                message("Não foi possível iniciar o Fortnite instalado.");
-            }
-        } else {
-            message("Fortnite não está instalado. Abrindo a página oficial da Epic.");
-        }
-        openExternalStore("https://store.epicgames.com/en-US/mobile/android");
-    }
-
-    private void openExternalStore(String url) {
+    private void openUrl(String url) {
         try {
             startActivity(new Intent(
                     Intent.ACTION_VIEW,

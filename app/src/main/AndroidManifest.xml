@@ -1,8 +1,5 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.INTERNET" />
-    <queries>
-        <package android:name="com.epicgames.fortnite" />
-    </queries>
     <application
         android:allowBackup="false"
         android:icon="@drawable/ic_launcher"

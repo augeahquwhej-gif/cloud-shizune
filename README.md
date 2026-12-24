@@ -10,16 +10,17 @@ is a paid Steam game; it is labeled separately and is not included in the free
 catalog. Store availability and pricing may vary by region and change over
 time.
 
-On Android, the Fortnite card launches the official Fortnite app when installed;
-otherwise it opens Epic's official Android download page. Gameplay stays in
-the official Epic app and uses its signed-in account; this hub does not embed
-or stream Fortnite.
+On Android, the Fortnite card opens the official Xbox Cloud Gaming page in the
+browser. The game runs on Xbox's cloud service, not on the phone or inside this
+app; sign-in, region availability, and a stable internet connection are
+required. Sign in or link the same Epic account to access its Fortnite items.
 
 This project is an early prototype. It does not host games, provide computers,
-perform purchases, or stream game video. The selected PC must be online and
-run an authorized streaming host/client setup such as Steam Link or
-Sunshine/Moonlight. The coordinator currently reserves a host but does not
-start or broker a streaming connection.
+or process purchases. The Fortnite button hands off to Microsoft's Xbox Cloud
+Gaming service. For Steam PC sessions, the selected PC must be online and run
+an authorized streaming host/client setup such as Steam Link or
+Sunshine/Moonlight; the coordinator only reserves a host and does not broker
+the video stream.
 
 ## Android app
 

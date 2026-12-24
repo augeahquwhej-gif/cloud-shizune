@@ -5,12 +5,8 @@ import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
-import android.net.Uri;
 import android.os.Bundle;
-import android.view.Gravity;
 import android.view.View;
-import android.view.inputmethod.InputMethodManager;
-import android.content.Context;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.LinearLayout;
@@ -40,8 +36,6 @@ public class MainActivity extends Activity {
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
     private LinearLayout content;
     private EditText serverInput;
-    private EditText searchInput;
-    private String selectedAppId;
 
     @Override
     public void onCreate(Bundle state) {
@@ -58,123 +52,68 @@ public class MainActivity extends Activity {
         scroll.addView(content);
         setContentView(scroll);
 
-        TextView title = text("SAMURAI  /  GAME HUB", 13, ACCENT, true);
+        TextView title = text("CLOUD PC  /  SHIZUNE", 13, ACCENT, true);
         title.setLetterSpacing(0.12f);
         content.addView(title);
 
-        TextView hero = text("Sua biblioteca.\nSua tela. Seu jogo.", 29, TEXT, true);
+        TextView hero = text("Seu PC virtual.\nEm qualquer tela.", 29, TEXT, true);
         LinearLayout.LayoutParams heroParams = params(-1, -2);
         heroParams.topMargin = dp(12);
         content.addView(hero, heroParams);
 
         TextView intro = text(
-                "Encontre jogos na Steam e na Epic, ou conecte-se a um PC host autorizado.",
+                "Cloud PC Shizune é um protótipo de acesso a PCs remotos autorizados.",
                 15, MUTED, false);
         LinearLayout.LayoutParams introParams = params(-1, -2);
         introParams.topMargin = dp(10);
         content.addView(intro, introParams);
 
-        section("Perfil do desenvolvedor");
-        TextView developerProfile = text(
-                "Juan Antonio Sánchez Santamaría (JASS)\n"
-                        + "Technical Project Lead @ Bertrandt\n"
-                        + "Tutor Professor @ UNED\n\n"
-                        + "Arquitetura limpa · IA no SDLC · Compiladores · Python · Java · C# · TypeScript",
+        TextView statusCard = text(
+                "STATUS  ·  MODO DEMONSTRAÇÃO\n"
+                        + "Nenhuma máquina virtual está provisionada. O serviço atual "
+                        + "apenas localiza e reserva PCs host autorizados; ainda não "
+                        + "transmite uma área de trabalho nem oferece um Windows virtual.",
                 14, TEXT, false);
-        developerProfile.setPadding(dp(14), dp(14), dp(14), dp(14));
-        developerProfile.setBackground(panelBackground());
-        content.addView(developerProfile);
-        addLibraryGame(
-                "Portfolio",
-                "jassdev.tech",
-                "Visitar",
-                () -> openUrl("https://jassdev.tech"));
-        addLibraryGame(
-                "LinkedIn",
-                "Juan Antonio Sánchez",
-                "Conectar",
-                () -> openUrl("https://www.linkedin.com/in/jasanchezsantamaria"));
-        addLibraryGame(
-                "GitHub",
-                "juanan09",
-                "Ver perfil",
-                () -> openUrl("https://github.com/juanan09"));
+        statusCard.setPadding(dp(14), dp(14), dp(14), dp(14));
+        statusCard.setBackground(panelBackground());
+        LinearLayout.LayoutParams statusParams = params(-1, -2);
+        statusParams.topMargin = dp(18);
+        content.addView(statusCard, statusParams);
 
-        section("Grátis para jogar");
-        TextView freeNote = text(
-                "Fortnite é grátis e abre no Xbox Cloud Gaming. Requer internet estável, "
-                        + "conta Microsoft e disponibilidade na região. Entre ou vincule "
-                        + "sua conta Epic para acessar seus itens.",
-                13, MUTED, false);
-        content.addView(freeNote);
-        addLibraryGame(
-                "Fortnite",
-                "Grátis · Xbox Cloud Gaming",
-                "Jogar na nuvem (Xbox)",
-                () -> openUrl("https://www.xbox.com/play/games/fortnite/BT5P2X999VH2"));
-        addLibraryGame(
-                "Counter-Strike 2",
-                "Grátis para jogar · Steam",
-                () -> openStore("730"));
-        addLibraryGame(
-                "Dota 2",
-                "Grátis para jogar · Steam",
-                () -> openStore("570"));
-        addLibraryGame(
-                "Warframe",
-                "Grátis para jogar · Steam",
-                () -> openStore("230410"));
-        addLibraryGame(
-                "Apex Legends",
-                "Grátis para jogar · Steam",
-                () -> openStore("1172470"));
-        addLibraryGame(
-                "Team Fortress 2",
-                "Grátis para jogar · Steam",
-                () -> openStore("440"));
-        addLibraryGame(
-                "War Thunder",
-                "Grátis para jogar · Steam",
-                () -> openStore("236390"));
-
-        section("Jogos pagos");
-        addLibraryGame(
-                "Euro Truck Simulator 2",
-                "Pago · Steam (pode haver promoções)",
-                () -> openStore("227300"));
-
-        TextView notice = text(
-                "Importante: este app não fornece PCs nem transmite jogos sozinho. "
-                        + "O host precisa estar ligado, autorizado e executar um serviço "
-                        + "de streaming compatível. Jogos e compras ficam na Steam.",
+        TextView planCard = text(
+                "PERFIL PRETENDIDO\nArmazenamento: 500 GB\n"
+                        + "Ainda não provisionado — capacidade exibida como requisito, "
+                        + "não como recurso disponível.",
                 14, TEXT, false);
-        notice.setPadding(dp(14), dp(14), dp(14), dp(14));
-        notice.setBackground(panelBackground());
-        LinearLayout.LayoutParams noticeParams = params(-1, -2);
-        noticeParams.topMargin = dp(18);
-        content.addView(notice, noticeParams);
+        planCard.setPadding(dp(14), dp(14), dp(14), dp(14));
+        planCard.setBackground(panelBackground());
+        LinearLayout.LayoutParams planParams = params(-1, -2);
+        planParams.topMargin = dp(10);
+        content.addView(planCard, planParams);
 
-        section("Servidor da API");
+        section("Conectar ao serviço");
         serverInput = input("Endereço da API, ex.: http://192.168.1.10:8000");
         content.addView(serverInput);
 
-        Button hostsButton = button("Procurar PCs host autorizados");
+        Button hostsButton = button("Procurar hosts autorizados");
         content.addView(hostsButton, topParams());
         hostsButton.setOnClickListener(v -> loadHosts());
 
-        Button sessionButton = button("Iniciar sessão no host disponível");
+        Button sessionButton = button("Reservar um Cloud PC");
         content.addView(sessionButton, topParams());
         sessionButton.setOnClickListener(v -> startSession());
 
-        section("Catálogo Steam");
-        searchInput = input("Buscar jogo");
-        content.addView(searchInput);
-        Button searchButton = button("Buscar na loja Steam");
-        content.addView(searchButton, topParams());
-        searchButton.setOnClickListener(v -> searchGames());
+        TextView requirements = text(
+                "Para uma sessão real, o serviço precisa de um PC/VM com Windows, "
+                        + "GPU, host de streaming e infraestrutura mantida pelo operador. "
+                        + "Não insira senhas da Microsoft ou da Steam neste protótipo.",
+                13, MUTED, false);
+        LinearLayout.LayoutParams requirementsParams = params(-1, -2);
+        requirementsParams.topMargin = dp(18);
+        content.addView(requirements, requirementsParams);
 
-        section("Resultados");
-        addResult("Defina o endereço da API para começar.", null, null);
+        section("Hosts disponíveis");
+        addResult("Informe o endereço da API para consultar os hosts.", null, null);
     }
 
     private void loadHosts() {
@@ -192,43 +131,11 @@ public class MainActivity extends Activity {
                 if (host == null) continue;
                 addResult(
                         host.optString("name", "PC host")
-                                + "\n" + host.optString("gpu", "GPU desconhecida")
+                                + "\nHost autorizado · " + host.optString("gpu", "GPU desconhecida")
                                 + " · " + host.optInt("ram_gb") + " GB RAM"
                                 + "\n" + host.optString("address"),
                         null,
                         null);
-            }
-        });
-    }
-
-    private void searchGames() {
-        String base = serverBase();
-        if (base == null) return;
-        String query = searchInput.getText().toString().trim();
-        if (query.isEmpty()) {
-            message("Digite o nome de um jogo.");
-            return;
-        }
-        hideKeyboard();
-        String encoded = Uri.encode(query);
-        request("GET", base + "/catalog/search?q=" + encoded + "&limit=20", null, result -> {
-            clearResults();
-            JSONArray items = result.optJSONArray("items");
-            if (items == null || items.length() == 0) {
-                addResult("Nenhum resultado encontrado.", null, null);
-                return;
-            }
-            for (int i = 0; i < items.length(); i++) {
-                JSONObject game = items.optJSONObject(i);
-                if (game == null) continue;
-                String appId = game.optString("appid");
-                String price = game.optJSONObject("price") == null
-                        ? "Ver preço na Steam"
-                        : game.optJSONObject("price").optString("final_formatted", "Ver preço na Steam");
-                addResult(
-                        game.optString("name") + "\n" + price,
-                        "Abrir loja",
-                        () -> openStore(appId));
             }
         });
     }
@@ -239,51 +146,21 @@ public class MainActivity extends Activity {
         try {
             JSONObject body = new JSONObject();
             body.put("user_id", "android-user");
-            if (selectedAppId != null) body.put("steam_app_id", selectedAppId);
             request("POST", base + "/sessions", body, result -> {
                 JSONObject host = result.optJSONObject("host");
                 String name = host == null ? "host" : host.optString("name", "host");
                 String address = host == null ? "" : host.optString("address", "");
                 addResult(
-                        "Sessão reservada em " + name + ".\n"
-                                + "Host: " + address + "\n"
-                                + "Abra o cliente de streaming configurado para conectar.",
+                        "RESERVA CRIADA · NÃO É UMA SESSÃO DE STREAMING\n"
+                                + "Host: " + name + "\nEndereço: " + address + "\n"
+                                + "O serviço ainda não inicia uma VM nem transmite o desktop.",
                         null,
                         null);
-                message("Host reservado. O streaming exige o cliente do host.");
+                message("Reserva concluída. A transmissão ainda não está disponível.");
             });
         } catch (Exception e) {
             message("Não foi possível preparar a sessão.");
         }
-    }
-
-    private void openStore(String appId) {
-        selectedAppId = appId;
-        openUrl("https://store.steampowered.com/app/" + appId + "/");
-    }
-
-    private void openUrl(String url) {
-        try {
-            startActivity(new Intent(
-                    Intent.ACTION_VIEW,
-                    Uri.parse(url)));
-        } catch (Exception e) {
-            message("Não foi possível abrir a loja.");
-        }
-    }
-
-    private void addLibraryGame(String name, String details, Runnable openStore) {
-        addLibraryGame(name, details, "Abrir loja oficial", openStore);
-    }
-
-    private void addLibraryGame(String name, String details, String action, Runnable onClick) {
-        TextView card = text(name + "\n" + details + "\n" + action + "  →", 14, TEXT, false);
-        card.setPadding(dp(14), dp(12), dp(14), dp(12));
-        card.setBackground(panelBackground());
-        LinearLayout.LayoutParams lp = params(-1, -2);
-        lp.topMargin = dp(8);
-        content.addView(card, lp);
-        card.setOnClickListener(v -> onClick.run());
     }
 
     private interface Success {
@@ -390,7 +267,7 @@ public class MainActivity extends Activity {
         int start = content.getChildCount();
         for (int i = 0; i < content.getChildCount(); i++) {
             View child = content.getChildAt(i);
-            if (child instanceof TextView && "Resultados".contentEquals(((TextView) child).getText())) {
+            if (child instanceof TextView && "Hosts disponíveis".contentEquals(((TextView) child).getText())) {
                 start = i + 1;
                 break;
             }
@@ -433,11 +310,6 @@ public class MainActivity extends Activity {
 
     private int dp(int value) {
         return Math.round(value * getResources().getDisplayMetrics().density);
-    }
-
-    private void hideKeyboard() {
-        InputMethodManager imm = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
-        if (imm != null) imm.hideSoftInputFromWindow(searchInput.getWindowToken(), 0);
     }
 
     private void message(String value) {

@@ -10,6 +10,11 @@ is a paid Steam game; it is labeled separately and is not included in the free
 catalog. Store availability and pricing may vary by region and change over
 time.
 
+On Android, the Fortnite card launches the official Fortnite app when installed;
+otherwise it opens Epic's official Android download page. Gameplay stays in
+the official Epic app and uses its signed-in account; this hub does not embed
+or stream Fortnite.
+
 This project is an early prototype. It does not host games, provide computers,
 perform purchases, or stream game video. The selected PC must be online and
 run an authorized streaming host/client setup such as Steam Link or

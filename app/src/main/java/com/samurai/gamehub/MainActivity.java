@@ -68,7 +68,7 @@ public class MainActivity extends Activity {
         content.addView(hero, heroParams);
 
         TextView intro = text(
-                "Encontre jogos na Steam e conecte-se a um PC host autorizado.",
+                "Encontre jogos na Steam e na Epic, ou conecte-se a um PC host autorizado.",
                 15, MUTED, false);
         LinearLayout.LayoutParams introParams = params(-1, -2);
         introParams.topMargin = dp(10);
@@ -83,7 +83,8 @@ public class MainActivity extends Activity {
         addLibraryGame(
                 "Fortnite",
                 "Grátis · Epic Games",
-                () -> openExternalStore("https://store.epicgames.com/p/fortnite"));
+                "Jogar Fortnite",
+                this::launchFortnite);
         addLibraryGame(
                 "Counter-Strike 2",
                 "Grátis para jogar · Steam",
@@ -234,6 +235,21 @@ public class MainActivity extends Activity {
         openExternalStore("https://store.steampowered.com/app/" + appId + "/");
     }
 
+    private void launchFortnite() {
+        Intent launchIntent = getPackageManager().getLaunchIntentForPackage("com.epicgames.fortnite");
+        if (launchIntent != null) {
+            try {
+                startActivity(launchIntent);
+                return;
+            } catch (android.content.ActivityNotFoundException | SecurityException e) {
+                message("Não foi possível iniciar o Fortnite instalado.");
+            }
+        } else {
+            message("Fortnite não está instalado. Abrindo a página oficial da Epic.");
+        }
+        openExternalStore("https://store.epicgames.com/en-US/mobile/android");
+    }
+
     private void openExternalStore(String url) {
         try {
             startActivity(new Intent(
@@ -245,13 +261,17 @@ public class MainActivity extends Activity {
     }
 
     private void addLibraryGame(String name, String details, Runnable openStore) {
-        TextView card = text(name + "\n" + details + "\nAbrir loja oficial  →", 14, TEXT, false);
+        addLibraryGame(name, details, "Abrir loja oficial", openStore);
+    }
+
+    private void addLibraryGame(String name, String details, String action, Runnable onClick) {
+        TextView card = text(name + "\n" + details + "\n" + action + "  →", 14, TEXT, false);
         card.setPadding(dp(14), dp(12), dp(14), dp(12));
         card.setBackground(panelBackground());
         LinearLayout.LayoutParams lp = params(-1, -2);
         lp.topMargin = dp(8);
         content.addView(card, lp);
-        card.setOnClickListener(v -> openStore.run());
+        card.setOnClickListener(v -> onClick.run());
     }
 
     private interface Success {

@@ -10,6 +10,9 @@ is a paid Steam game; it is labeled separately and is not included in the free
 catalog. Store availability and pricing may vary by region and change over
 time.
 
+The app also includes a developer profile section for Juan Antonio Sánchez
+Santamaría (JASS), with links to his portfolio, LinkedIn, and GitHub profile.
+
 On Android, the Fortnite card opens the official Xbox Cloud Gaming page in the
 browser. The game runs on Xbox's cloud service, not on the phone or inside this
 app; sign-in, region availability, and a stable internet connection are

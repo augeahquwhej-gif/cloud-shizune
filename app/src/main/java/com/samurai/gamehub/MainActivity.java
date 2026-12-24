@@ -74,6 +74,32 @@ public class MainActivity extends Activity {
         introParams.topMargin = dp(10);
         content.addView(intro, introParams);
 
+        section("Perfil do desenvolvedor");
+        TextView developerProfile = text(
+                "Juan Antonio Sánchez Santamaría (JASS)\n"
+                        + "Technical Project Lead @ Bertrandt\n"
+                        + "Tutor Professor @ UNED\n\n"
+                        + "Arquitetura limpa · IA no SDLC · Compiladores · Python · Java · C# · TypeScript",
+                14, TEXT, false);
+        developerProfile.setPadding(dp(14), dp(14), dp(14), dp(14));
+        developerProfile.setBackground(panelBackground());
+        content.addView(developerProfile);
+        addLibraryGame(
+                "Portfolio",
+                "jassdev.tech",
+                "Visitar",
+                () -> openUrl("https://jassdev.tech"));
+        addLibraryGame(
+                "LinkedIn",
+                "Juan Antonio Sánchez",
+                "Conectar",
+                () -> openUrl("https://www.linkedin.com/in/jasanchezsantamaria"));
+        addLibraryGame(
+                "GitHub",
+                "juanan09",
+                "Ver perfil",
+                () -> openUrl("https://github.com/juanan09"));
+
         section("Grátis para jogar");
         TextView freeNote = text(
                 "Fortnite é grátis e abre no Xbox Cloud Gaming. Requer internet estável, "

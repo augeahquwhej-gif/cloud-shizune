@@ -74,6 +74,47 @@ public class MainActivity extends Activity {
         introParams.topMargin = dp(10);
         content.addView(intro, introParams);
 
+        section("Grátis para jogar");
+        TextView freeNote = text(
+                "Seleção curada; preços e disponibilidade podem variar por região. "
+                        + "Fortnite é grátis na Epic Games, não na Steam.",
+                13, MUTED, false);
+        content.addView(freeNote);
+        addLibraryGame(
+                "Fortnite",
+                "Grátis · Epic Games",
+                () -> openExternalStore("https://store.epicgames.com/p/fortnite"));
+        addLibraryGame(
+                "Counter-Strike 2",
+                "Grátis para jogar · Steam",
+                () -> openStore("730"));
+        addLibraryGame(
+                "Dota 2",
+                "Grátis para jogar · Steam",
+                () -> openStore("570"));
+        addLibraryGame(
+                "Warframe",
+                "Grátis para jogar · Steam",
+                () -> openStore("230410"));
+        addLibraryGame(
+                "Apex Legends",
+                "Grátis para jogar · Steam",
+                () -> openStore("1172470"));
+        addLibraryGame(
+                "Team Fortress 2",
+                "Grátis para jogar · Steam",
+                () -> openStore("440"));
+        addLibraryGame(
+                "War Thunder",
+                "Grátis para jogar · Steam",
+                () -> openStore("236390"));
+
+        section("Jogos pagos");
+        addLibraryGame(
+                "Euro Truck Simulator 2",
+                "Pago · Steam (pode haver promoções)",
+                () -> openStore("227300"));
+
         TextView notice = text(
                 "Importante: este app não fornece PCs nem transmite jogos sozinho. "
                         + "O host precisa estar ligado, autorizado e executar um serviço "
@@ -190,13 +231,27 @@ public class MainActivity extends Activity {
 
     private void openStore(String appId) {
         selectedAppId = appId;
+        openExternalStore("https://store.steampowered.com/app/" + appId + "/");
+    }
+
+    private void openExternalStore(String url) {
         try {
             startActivity(new Intent(
                     Intent.ACTION_VIEW,
-                    Uri.parse("https://store.steampowered.com/app/" + appId + "/")));
+                    Uri.parse(url)));
         } catch (Exception e) {
             message("Não foi possível abrir a loja.");
         }
+    }
+
+    private void addLibraryGame(String name, String details, Runnable openStore) {
+        TextView card = text(name + "\n" + details + "\nAbrir loja oficial  →", 14, TEXT, false);
+        card.setPadding(dp(14), dp(12), dp(14), dp(12));
+        card.setBackground(panelBackground());
+        LinearLayout.LayoutParams lp = params(-1, -2);
+        lp.topMargin = dp(8);
+        content.addView(card, lp);
+        card.setOnClickListener(v -> openStore.run());
     }
 
     private interface Success {

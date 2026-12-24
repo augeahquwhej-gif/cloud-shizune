@@ -1,8 +1,14 @@
 # cloud-shizune — Samurai Game Hub
 
-Android companion app and a small FastAPI coordinator for **authorized** Steam
-PC hosts. The Android app searches the official Steam store, opens store pages
-for purchases, lists online hosts, and asks the coordinator to reserve a host.
+Android companion app and a small FastAPI coordinator for **authorized** PC
+hosts. The app includes a curated free-to-play catalog with official store
+links, a separate paid-games section, Steam store search, host discovery, and
+host reservation through the coordinator.
+
+Fortnite is distributed through Epic Games, not Steam. Euro Truck Simulator 2
+is a paid Steam game; it is labeled separately and is not included in the free
+catalog. Store availability and pricing may vary by region and change over
+time.
 
 This project is an early prototype. It does not host games, provide computers,
 perform purchases, or stream game video. The selected PC must be online and

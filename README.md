@@ -1,4 +1,4 @@
-# Samurai Game Hub
+# cloud-shizune — Samurai Game Hub
 
 Android companion app and a small FastAPI coordinator for **authorized** Steam
 PC hosts. The Android app searches the official Steam store, opens store pages
